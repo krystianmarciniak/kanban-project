@@ -9,12 +9,12 @@ export const getTasks = async () => {
   return response.data;
 };
 
-export const createTask = async (taskData) => {
+export const createTaskApi = async (taskData) => {
   const response = await API.post("/tasks", taskData);
   return response.data;
 };
 
-export const updateTask = async (id, taskData) => {
+export const updateTaskApi = async (id, taskData) => {
   const response = await API.put(`/tasks/${id}`, taskData);
   return response.data;
 };

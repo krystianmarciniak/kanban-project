@@ -182,3 +182,31 @@
     border-right-color: var(--border);
   }
 }
+
+.column {
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.column-drag-over {
+  background-color: #e8f0fe;
+  box-shadow: inset 0 0 0 2px #4c8bf5;
+}
+
+.task-card {
+  cursor: grab;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+.task-card-dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+}

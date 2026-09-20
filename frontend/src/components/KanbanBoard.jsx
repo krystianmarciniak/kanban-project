@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const columns = [
   { key: "todo", title: "To Do" },
   { key: "in_progress", title: "In Progress" },
@@ -5,8 +7,24 @@ const columns = [
 ];
 
 export default function KanbanBoard({ tasks, onDeleteTask, onDragEndTask }) {
+  const [dragOverColumn, setDragOverColumn] = useState(null);
+  const [draggedTaskId, setDraggedTaskId] = useState(null);
+
   const getTasksByStatus = (status) =>
     tasks.filter((task) => task.status === status);
+
+    const handleDrop = (event, newStatus) => {
+      event.preventDefault();
+        
+      const taskId = Number(event.dataTransfer.getData("taskId"));
+        
+      if (!taskId) {
+        return;
+      }
+      setDragOverColumn(null);
+      setDraggedTaskId(null);
+      onDragEndTask(taskId, newStatus);
+    };
 
   return (
     <div className="board">
@@ -14,7 +32,25 @@ export default function KanbanBoard({ tasks, onDeleteTask, onDragEndTask }) {
         const columnTasks = getTasksByStatus(column.key);
 
         return (
-          <section className="column" key={column.key}>
+          <section
+            className={`column ${
+              dragOverColumn === column.key ? "column-drag-over" : ""
+            }`}
+            key={column.key}
+            onDragOver={(event) => {
+              event.preventDefault();
+              event.dataTransfer.dropEffect = "move";
+              setDragOverColumn(column.key);
+            }}
+            onDragLeave={(event) => {
+              const nextElement = event.relatedTarget;
+
+              if (!nextElement || !event.currentTarget.contains(nextElement)) {
+                setDragOverColumn(null);
+              }
+            }}
+            onDrop={(event) => handleDrop(event, column.key)}
+          >
             <div className="column-header">
               <h2>{column.title}</h2>
               <span>{columnTasks.length}</span>
@@ -26,7 +62,22 @@ export default function KanbanBoard({ tasks, onDeleteTask, onDragEndTask }) {
               )}
 
               {columnTasks.map((task) => (
-                <article className="task-card" key={task.id}>
+                <article
+                  className={`task-card ${
+                    draggedTaskId === task.id ? "task-card-dragging" : ""
+                  }`}
+                  draggable
+                  onDragStart={(event) => {
+                    event.dataTransfer.setData("taskId", task.id.toString());
+                    event.dataTransfer.effectAllowed = "move";
+                    setDraggedTaskId(task.id);
+                  }}
+                  onDragEnd={() => {
+                    setDragOverColumn(null);
+                    setDraggedTaskId(null);
+                  }}
+                  key={task.id}
+                >
                   <h3>{task.title}</h3>
                   <p>{task.description}</p>
                   <small>{task.project?.name}</small>
