@@ -35,7 +35,7 @@ export default function App() {
     } catch (error) {
       console.error("Błąd dodawania zadania:", error);
     }
-  };
+    };
 
   const deleteTask = async (taskId) => {
     try {

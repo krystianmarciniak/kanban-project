@@ -12,6 +12,7 @@ class Task extends Model
         'title',
         'description',
         'status',
+        'priority',
     ];
 
     public function project(): BelongsTo

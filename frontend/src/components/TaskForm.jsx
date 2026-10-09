@@ -3,6 +3,7 @@ import { useState } from "react";
 export default function TaskForm({ onAddTask }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [priority, setPriority] = useState("medium");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -14,10 +15,12 @@ export default function TaskForm({ onAddTask }) {
       title,
       description,
       status: "todo",
+      priority,
     });
 
     setTitle("");
     setDescription("");
+    setPriority("medium");
   };
 
   return (
@@ -33,6 +36,16 @@ export default function TaskForm({ onAddTask }) {
         value={description}
         onChange={(e) => setDescription(e.target.value)}
       />
+
+      <select
+        value={priority}
+        onChange={(e) => setPriority(e.target.value)}
+      >
+        <option value="low">Niski priorytet</option>
+        <option value="medium">Średni priorytet</option>
+        <option value="high">Wysoki priorytet</option>
+      </select>
+      
       <button type="submit">Dodaj zadanie</button>
     </form>
   );

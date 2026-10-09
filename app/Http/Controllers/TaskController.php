@@ -15,10 +15,11 @@ class TaskController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'project_id' => 'required|exists:projects,id',
-            'title' => 'required|string|max:255',
+            'project_id'  => 'required|exists:projects,id',
+            'title'       => 'required|string',
             'description' => 'nullable|string',
-            'status' => 'required|string|in:todo,in_progress,done',
+            'status'      => 'required|in:todo,in_progress,done',
+            'priority'    => 'sometimes|in:low,medium,high',
         ]);
 
         $task = Task::create($validated);
@@ -36,10 +37,11 @@ class TaskController extends Controller
         $task = Task::findOrFail($id);
 
         $validated = $request->validate([
-            'project_id' => 'sometimes|required|exists:projects,id',
-            'title' => 'sometimes|required|string|max:255',
+            'project_id'  => 'sometimes|required|exists:projects,id',
+            'title'       => 'sometimes|required|string|max:255',
             'description' => 'nullable|string',
-            'status' => 'sometimes|required|string|in:todo,in_progress,done',
+            'status'      => 'sometimes|required|string|in:todo,in_progress,done',
+            'priority'    => 'sometimes|in:low,medium,high',
         ]);
 
         $task->update($validated);
