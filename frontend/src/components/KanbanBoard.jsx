@@ -6,6 +6,12 @@ const columns = [
   { key: "done", title: "Done" },
 ];
 
+const priorityLabels = {
+  low: "Niski",
+  medium: "Średni",
+  high: "Wysoki",
+};
+
 export default function KanbanBoard({ tasks, onDeleteTask, onDragEndTask }) {
   const [dragOverColumn, setDragOverColumn] = useState(null);
   const [draggedTaskId, setDraggedTaskId] = useState(null);
@@ -78,7 +84,16 @@ export default function KanbanBoard({ tasks, onDeleteTask, onDragEndTask }) {
                   }}
                   key={task.id}
                 >
-                  <h3>{task.title}</h3>
+                  <div className="task-card-header">
+                    <h3>{task.title}</h3>
+                  
+                    <span
+                      className={`priority-badge priority-${task.priority || "medium"}`}
+                    >
+                      {priorityLabels[task.priority] || "Średni"}
+                    </span>
+                  </div>
+                  
                   <p>{task.description}</p>
                   <small>{task.project?.name}</small>
 
