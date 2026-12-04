@@ -193,8 +193,9 @@
 }
 
 .column-drag-over {
-  background-color: #e8f0fe;
-  box-shadow: inset 0 0 0 2px #4c8bf5;
+  box-shadow:
+    inset 0 0 0 2px var(--column-accent),
+    0 10px 24px rgba(27, 67, 50, 0.2);
 }
 
 .task-card {
@@ -248,4 +249,22 @@
 .priority-high {
   background-color: #fee2e2;
   color: #991b1b;
+}
+
+/* Kolor karty zadania zależny od priorytetu */
+.task-card-low {
+  background-color: #dcfce7;
+}
+
+.task-card-medium {
+  background-color: #fef3c7;
+}
+
+.task-card-high {
+  background-color: #fee2e2;
+}
+
+/* Odznaka odcina się od karty w tym samym kolorze */
+.priority-badge {
+  border: 1px solid currentColor;
 }
